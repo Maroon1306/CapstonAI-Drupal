@@ -1,0 +1,135 @@
+name: Plugin CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: plugin-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # =========================================================================
+  # SECRET SCANNING (blocking)
+  # =========================================================================
+  secret-scan:
+    name: Secret scanning (gitleaks)
+    runs-on: [self-hosted, capston-plugins-ci]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          wget -qO- https://github.com/gitleaks/gitleaks/releases/download/v8.18.0/gitleaks_8.18.0_linux_x64.tar.gz | tar xz -C $HOME
+      - name: Run gitleaks
+        run: $HOME/gitleaks detect --source . --redact -v --no-git
+
+  # =========================================================================
+  # TRIVY — Dockerfile scan (warning mode)
+  # =========================================================================
+  trivy-dockerfile-scan:
+    name: Trivy Dockerfile scan
+    runs-on: [self-hosted, capston-plugins-ci]
+    env:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Trivy
+        run: |
+          if ! command -v $HOME/trivy &> /dev/null; then
+            wget -q https://github.com/aquasecurity/trivy/releases/download/v0.70.0/trivy_0.70.0_Linux-64bit.tar.gz -O /tmp/trivy.tar.gz
+            tar xz -C $HOME -f /tmp/trivy.tar.gz
+            rm /tmp/trivy.tar.gz
+          fi
+      - name: Scan Dockerfiles for misconfigurations (warning)
+        run: |
+          echo "=== Trivy Dockerfile scan (WARNING MODE) ==="
+          echo '{"Results":[]}' > /tmp/trivy-dockerfile.json
+          for dockerfile in backend/Dockerfile admin-plugin-frontend/Dockerfile; do
+            if [ -f "$dockerfile" ]; then
+              echo "--- Scanning $dockerfile ---"
+              $HOME/trivy config --exit-code 0 --severity HIGH,CRITICAL --format json --quiet "$dockerfile" > /tmp/trivy-dockerfile-current.json 2>/dev/null || true
+              $HOME/trivy config --exit-code 0 --severity HIGH,CRITICAL "$dockerfile" || true
+              cp /tmp/trivy-dockerfile-current.json /tmp/trivy-dockerfile.json 2>/dev/null || true
+            fi
+          done
+          echo "=== Dockerfile scan complete ==="
+      - name: Notify Slack if misconfigurations found
+        run: |
+          cat > /tmp/count_misconfig.py << 'PYEOF'
+          import sys, json
+          severity = sys.argv[1]
+          try:
+              data = json.load(open('/tmp/trivy-dockerfile.json'))
+              count = sum(
+                  1 for r in data.get('Results', [])
+                  for m in r.get('Misconfigurations', [])
+                  if m.get('Severity') == severity
+              )
+              print(count)
+          except:
+              print(0)
+          PYEOF
+          CRITICAL_COUNT=$(python3 /tmp/count_misconfig.py CRITICAL)
+          HIGH_COUNT=$(python3 /tmp/count_misconfig.py HIGH)
+          if [ "${CRITICAL_COUNT:-0}" -gt 0 ] || [ "${HIGH_COUNT:-0}" -gt 0 ]; then
+            curl -s -X POST -H 'Content-type: application/json' \
+              --data "{\"text\":\"⚠️ *Trivy Dockerfile* — *capston-plugins* : *$CRITICAL_COUNT* CRITICAL, *$HIGH_COUNT* HIGH misconfiguration(s) détectée(s). Voir les logs GitHub Actions pour le détail.\"}" \
+              "$SLACK_WEBHOOK_URL" || true
+          fi
+
+  # =========================================================================
+  # KNIP — Dead code / deps / exports (warning mode)
+  # =========================================================================
+  knip:
+    name: Dead code check (knip)
+    runs-on: [self-hosted, capston-plugins-ci]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Disable sparse checkout and fetch full repo
+        run: |
+          git sparse-checkout disable
+          git checkout HEAD -- .
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Knip — capston-plugins (warning)
+        run: |
+          echo "=== Knip scan — capston-plugins ==="
+          pnpm dlx knip --config knip.json || true
+          echo "=== Knip complete ==="
+
+  # =========================================================================
+  # BUILD
+  # =========================================================================
+  build:
+    name: Build Docker image
+    runs-on: [self-hosted, capston-plugins-ci]
+    steps:
+      - name: Checkout backend only
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backend
+          sparse-checkout-cone-mode: false
+      - name: Debug repo structure
+        run: |
+          pwd
+          ls -la
+          find . -maxdepth 4 \( -name "Dockerfile" -o -name "package.json" -o -name "yarn.lock" -o -name "lerna.json" \)
+      - name: Build image
+        run: docker build -t capston-plugins:${{ github.sha }} ./backend
+      - name: Show built image
+        run: docker images | grep capston-plugins
+      - name: Notify Slack (failure)
+        if: failure()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data "{\"text\":\"❌ Plugin CI échoué sur *${GITHUB_REF_NAME}* - commit ${GITHUB_SHA:0:7} par *${GITHUB_ACTOR}* - logs: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}\"}" \
+          ${{ secrets.SLACK_WEBHOOK_URL }}

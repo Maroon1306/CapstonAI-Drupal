@@ -1,0 +1,21 @@
+{
+  "name": "root",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "watch-deps": "lerna run --stream --parallel build:watch",
+    "app:build": "lerna run --stream build",
+    "app:develop": "concurrently \"yarn watch-deps\" \"lerna run --scope=@front/app --stream dev\"",
+    "app:start": "lerna run --scope=@front/app --stream start",
+    "lint": "lerna run --stream lint",
+    "rm:node-modules": "rm -rf node_modules && rm -rf packages/*/node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "lerna": "^8.2.1"
+  }
+}

@@ -1,0 +1,8 @@
+name: Capston
+type: module
+description: Capston SEO & Image Optimization powered by AI.
+core_version_requirement: ^10 || ^11
+package: Capston
+configure: capston.admin
+dependencies:
+  - drupal:system (>= 8.5)

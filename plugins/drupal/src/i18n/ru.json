@@ -1,0 +1,179 @@
+{
+  "nav": {
+    "dashboard": "Панель управления",
+    "cockpit": "Кокпит",
+    "seoMetaBoost": "SEO Meta Boost",
+    "images": "Изображения",
+    "gscReporting": "Отчёты GSC",
+    "settings": "Настройки"
+  },
+  "dashboard": {
+    "title": "Панель управления",
+    "description": "Обзор ваших SEO и оптимизаций изображений",
+    "boostScore": "Оценка Boost",
+    "siteAtGlance": "Ваш сайт в цифрах",
+    "tokenUsage": "Использование токенов",
+    "titlesBoosted": "Заголовки оптимизированы",
+    "descriptionsBoosted": "Описания оптимизированы",
+    "keywordsBoosted": "Ключевые слова оптимизированы",
+    "altImagesBoosted": "Alt изображений оптимизированы",
+    "imagesConverted": "Изображения сконвертированы",
+    "tokensRemaining": "Осталось токенов",
+    "totalContent": "Весь контент",
+    "posts": "Записи",
+    "pages": "Страницы",
+    "images": "Изображения ({{count}} JPG)",
+    "titleTokens": "Токены заголовков",
+    "descriptionTokens": "Токены описаний",
+    "keywordTokens": "Токены ключевых слов"
+  },
+  "boost": {
+    "button": "Оптимизируйте сайт в 1 клик",
+    "titles": "Оптимизация заголовков...",
+    "descriptions": "Оптимизация описаний...",
+    "keywords": "Оптимизация ключевых слов...",
+    "alt": "Оптимизация alt изображений...",
+    "webp": "Конвертация в WebP...",
+    "complete": "Boost завершён!",
+    "completeDesc": "Весь контент успешно оптимизирован.",
+    "error": "Произошла ошибка",
+    "errorDesc": "Что-то пошло не так. Пожалуйста, попробуйте снова.",
+    "close": "Закрыть",
+    "retry": "Повторить",
+    "doNotClose": "Пожалуйста, не закрывайте эту страницу.",
+    "msgLow": "У вашего сайта большой потенциал для оптимизации. Начните boost прямо сейчас!",
+    "msgMedLow": "Хорошее начало! Продолжайте оптимизацию для улучшения SEO-показателей.",
+    "msgMedHigh": "Отличный прогресс! Вы на пути к полностью оптимизированному сайту.",
+    "msgHigh": "Превосходно! Ваш сайт хорошо оптимизирован. Так держать!"
+  },
+  "cockpit": {
+    "title": "Кокпит",
+    "description": "Управляйте SEO-контентом и оптимизацией изображений",
+    "titles": "Заголовки",
+    "descriptions": "Описания",
+    "keywords": "Ключевые слова",
+    "altText": "Alt-текст",
+    "webp": "WebP",
+    "tabs": {
+      "titles": "Заголовки",
+      "descriptions": "Описания",
+      "keywords": "Ключевые слова",
+      "alt": "ALT ИЗОБРАЖЕНИЯ",
+      "webp": "Конвертация WebP"
+    },
+    "selectedItems": "элементов выбрано",
+    "batch": {
+      "generate": "Генерировать",
+      "convert": "Конвертировать",
+      "apply": "Применить",
+      "unapply": "Восстановить"
+    },
+    "filter": {
+      "label": "Фильтр",
+      "options": {
+        "all": "Все",
+        "generated": "Сгенерировано",
+        "converted": "Конвертировано",
+        "unprocessed": "Не обработано",
+        "applied": "Применено",
+        "unapplied": "Не применено"
+      }
+    },
+    "table": {
+      "preview": "Превью",
+      "page": "Страница",
+      "file": "Файл",
+      "date": "Дата",
+      "analysisActions": "Анализ и Действия"
+    },
+    "actions": {
+      "generate": "Генерировать",
+      "regenerate": "Перегенерировать",
+      "convert": "Конвертировать",
+      "apply": "Применить",
+      "unapply": "Восстановить",
+      "generatePrompt": "Нажмите Генерировать, чтобы получить рекомендацию ИИ"
+    },
+    "status": {
+      "applied": "Применено",
+      "generated": "Сгенерировано",
+      "pending": "В ожидании",
+      "notBoosted": "Не оптимизировано",
+      "converted": "Конвертировано",
+      "unprocessed": "Не обработано",
+      "waiting": "Ожидание"
+    },
+    "none": "Нет",
+    "published": "Опубликовано",
+    "inventory": {
+      "itemsOutOf": "элементов из",
+      "displayed": "показано"
+    }
+  },
+  "reporting": {
+    "title": "Отчёты GSC",
+    "description": "Анализируйте органическую эффективность с помощью Google Search Console",
+    "connectTitle": "Google Search Console",
+    "connected": "Подключено — данные поступают",
+    "disconnected": "Подключитесь, чтобы увидеть SEO-метрики",
+    "connectBtn": "Подключить GSC",
+    "disconnectBtn": "Отключить",
+    "connectPrompt": "Подключитесь к Google Search Console для просмотра SEO-аналитики",
+    "connectPromptDesc": "Отслеживайте клики, показы, CTR и позиции во времени",
+    "export": "Экспорт"
+  },
+  "settings": {
+    "title": "Настройки",
+    "description": "Управляйте лицензией, конфигурацией API и использованием токенов",
+    "activation": "Активация",
+    "activated": "Плагин активирован",
+    "notActivated": "Плагин не активирован",
+    "activateBtn": "Активировать",
+    "activateTitle": "Активируйте плагин",
+    "activatePlaceholder": "Введите лицензионный ключ",
+    "activating": "Активация...",
+    "cancel": "Отмена",
+    "boostFeatures": "Функции Boost",
+    "autoApply": "Автоприменение",
+    "all": "Все",
+    "saveSettings": "Сохранить настройки",
+    "saving": "Сохранение...",
+    "tokenUsage": "Использование токенов",
+    "titleTokens": "Токены заголовков",
+    "descriptionTokens": "Токены описаний",
+    "keywordTokens": "Токены ключевых слов",
+    "notActivatedAlert": "Ваш плагин не активирован. Активируйте его, чтобы разблокировать все функции boost."
+  },
+  "sync": {
+    "title": "Initialisation de Capston.ai",
+    "doNotClose": "Пожалуйста, не закрывайте эту страницу.",
+    "checking": "Подсчёт элементов для обработки...",
+    "syncingMeta": "Синхронизация метаданных... {{processed}} / {{total}}",
+    "syncingImages": "Синхронизация изображений... {{processed}} / {{total}}",
+    "done": "Синхронизация завершена!",
+    "error": "Произошла ошибка при синхронизации.",
+    "goToDashboard": "Перейти к панели управления",
+    "retry": "Повторить"
+  },
+  "common": {
+    "loading": "Загрузка...",
+    "noData": "Нет доступных данных",
+    "noItems": "Элементы не найдены"
+  },
+  "overview.optimizeEverything": "Оптимизировать всё в 1 клик",
+  "overview.topPriorities": "Главные приоритеты для исправления",
+  "overview.table.optimize": "Оптимизировать",
+  "overview.table.type": "Тип",
+  "overview.table.count": "Количество",
+  "overview.table.action": "Действие",
+  "overview.kpi.titles": "Мета-заголовки",
+  "overview.kpi.keywords": "Ключевые слова",
+  "overview.kpi.unoptimized": "Не оптимизировано",
+  "overview.kpi.unoptimizedKeywords": "Неоптимизированные ключевые слова",
+  "overview.kpi.unoptimizedAltImages": "Неоптимизированные ALT-изображения",
+  "overview.kpi.unoptimizedWebpImages": "Неоптимизированные WebP-изображения",
+  "overview.kpi.unoptimizedDescriptions": "Неоптимизированные мета-описания",
+  "overview.kpi.unoptimizedTitles": "Неоптимизированные мета-заголовки",
+  "overview.kpi.optimized": "Оптимизировано",
+  "overview.kpi.loading": "Загрузка..."
+}

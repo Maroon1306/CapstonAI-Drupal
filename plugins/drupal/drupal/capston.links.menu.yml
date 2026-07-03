@@ -1,0 +1,6 @@
+capston.admin:
+  title: 'Capston SEO'
+  description: 'SEO & Image optimization powered by AI.'
+  route_name: capston.admin
+  parent: system.admin_config
+  weight: 50

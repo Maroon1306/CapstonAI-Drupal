@@ -1,0 +1,4 @@
+administer capston:
+  title: 'Administer Capston SEO'
+  description: 'Access the Capston SEO dashboard and manage boost settings.'
+  restrict access: true

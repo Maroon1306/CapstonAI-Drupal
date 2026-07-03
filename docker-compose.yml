@@ -1,0 +1,108 @@
+services:
+  postgres-dev:
+    profiles: [dev]
+    image: postgres:16-alpine
+    container_name: capston_plugins_postgres_dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PLUGIN_DATABASE_NAME:-capston_plugins}
+      POSTGRES_USER: ${PLUGIN_DATABASE_USERNAME:-capston}
+      POSTGRES_PASSWORD: ${PLUGIN_DATABASE_PASSWORD:-capston}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - capston_plugins_postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PLUGIN_DATABASE_USERNAME:-capston} -d ${PLUGIN_DATABASE_NAME:-capston_plugins}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  plugin-backend:
+    profiles: [prod]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: capston_plugin_backend
+    restart: unless-stopped
+    environment:
+      - JWT_SECRET=${PLUGIN_JWT_SECRET}
+      - SERVER_PORT=4000
+      - SERVER_URL=${PLUGIN_SERVER_URL:-}
+      - SWAGGER_USER=${PLUGIN_SWAGGER_USER:-}
+      - SWAGGER_PASSWORD=${PLUGIN_SWAGGER_PASSWORD:-}
+      - DATABASE_CLIENT=postgres
+      - DATABASE_HOST=postgres
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=${PLUGIN_DATABASE_NAME}
+      - DATABASE_USERNAME=${PLUGIN_DATABASE_USERNAME}
+      - DATABASE_PASSWORD=${PLUGIN_DATABASE_PASSWORD}
+      - DATABASE_SSL=false
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY:-}
+      - STRIPE_API_VERSION=${PLUGIN_STRIPE_API_VERSION:-2025-04-30.basil}
+      - STRIPE_WEBHOOK_SECRET=${PSTRIPE_WEBHOOK_SECRET:-}
+      - OPENAI_API_KEY_V4=${OPENAI_API_KEY:-}
+      - BREVO_API_KEY=${PLUGIN_BREVO_API_KEY:-}
+      - EMAIL_SENDER=${PLUGIN_EMAIL_SENDER:-}
+      - GSC_CLIENT_ID=${PLUGIN_GSC_CLIENT_ID:-}
+      - GSC_CLIENT_SECRET=${PLUGIN_GSC_CLIENT_SECRET:-}
+      - GSC_REDIRECT_URI=${PLUGIN_GSC_REDIRECT_URI:-}
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL_NOTIF:-}
+    ports:
+      - "127.0.0.1:4000:4000"
+    networks:
+      - capston_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.25'
+          memory: 384M
+
+  admin-plugin-frontend:
+    profiles: [prod]
+    build:
+      context: ./admin-plugin-frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=${PLUGIN_FRONTEND_API_URL}
+    container_name: capston_admin_plugin_frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3002:8080"
+    depends_on:
+      plugin-backend:
+        condition: service_started
+        restart: true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8080 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.10'
+          memory: 64M
+    networks:
+      - capston_net
+
+networks:
+  capston_net:
+    external: true
+    name: capston_net
+
+volumes:
+  capston_plugins_postgres_dev_data:

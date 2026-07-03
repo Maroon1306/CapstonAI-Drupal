@@ -1,0 +1,70 @@
+services:
+  # Service d'optimisation principal
+  capston.optimisation_service:
+    class: Drupal\capston\Service\OptimisationService
+    arguments:
+      - '@database'
+      - '@state'
+      - '@http_client'
+      - '@logger.factory'
+      - '@entity_type.manager'
+      - '@file_url_generator'
+
+  # ApiController
+  capston.api_controller:
+    class: Drupal\capston\Controller\ApiController
+    arguments:
+      - '@entity_type.manager'
+      - '@file_url_generator'
+      - '@state'
+      - '@database'
+      - '@capston.optimisation_service'
+
+  #  CockpitController
+  capston.cockpit_controller:
+    class: Drupal\capston\Controller\CockpitController
+    arguments:
+      - '@capston.optimisation_service'
+
+  #  DashboardController
+  capston.dashboard_controller:
+    class: Drupal\capston\Controller\DashboardController
+    arguments:
+      - '@capston.optimisation_service'
+      - '@entity_type.manager'
+      - '@file_url_generator'
+
+  #  LicenseController
+  capston.license_controller:
+    class: Drupal\capston\Controller\LicenseController
+    arguments:
+      - '@state'
+      - '@http_client'
+      - '@logger.factory'
+      - '@entity_type.manager'
+      - '@database'
+
+  # CapstonController (Dashboard principal)
+  capston.capston_controller:
+    class: Drupal\capston\Controller\CapstonController
+    arguments:
+      - '@request_stack'
+      - '@language_manager'
+      - '@csrf_token'
+      - '@state'
+      - '@http_client'
+
+  # LlmsController
+  capston.llms_controller:
+    class: Drupal\capston\Controller\LlmsController
+    arguments:
+      - '@http_client'
+      - '@capston.optimisation_service'
+      - '@database'
+
+  # RobotsController
+  capston.robots_controller:
+    class: Drupal\capston\Controller\RobotsController
+    arguments:
+      - '@http_client'
+      - '@database'

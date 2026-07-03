@@ -1,0 +1,223 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "cockpit": "Cockpit",
+    "seoMetaBoost": "SEO Meta Boost",
+    "images": "Images",
+    "gscReporting": "Rapports GSC",
+    "settings": "Paramètres",
+    "gatekeeper": "Gatekeeper"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "description": "Vue d'ensemble de vos optimisations SEO et images",
+    "boostScore": "Score Boost",
+    "siteAtGlance": "Votre site en un coup d'œil",
+    "tokenUsage": "Utilisation des tokens",
+    "titlesBoosted": "Titres boostés",
+    "descriptionsBoosted": "Descriptions boostées",
+    "keywordsBoosted": "Mots-clés boostés",
+    "altImagesBoosted": "Alt images boostés",
+    "imagesConverted": "Images converties",
+    "tokensRemaining": "Tokens restants",
+    "totalContent": "Contenu total",
+    "posts": "Articles",
+    "pages": "Pages",
+    "images": "Images ({{count}} JPG)",
+    "titleTokens": "Tokens titres",
+    "descriptionTokens": "Tokens descriptions",
+    "keywordTokens": "Tokens mots-clés"
+  },
+  "boost": {
+    "button": "Boostez votre site en 1 clic",
+    "titles": "Optimisation des titres...",
+    "descriptions": "Optimisation des descriptions...",
+    "keywords": "Optimisation des mots-clés...",
+    "alt": "Optimisation des alt images...",
+    "webp": "Conversion en WebP...",
+    "complete": "Boost terminé !",
+    "completeDesc": "Tout le contenu a été optimisé avec succès.",
+    "error": "Une erreur est survenue",
+    "errorDesc": "Un problème est survenu. Veuillez réessayer.",
+    "close": "Fermer",
+    "retry": "Réessayer",
+    "doNotClose": "Veuillez ne pas fermer cette page.",
+    "msgLow": "Votre site a un fort potentiel d'optimisation. Lancez le boost dès maintenant !",
+    "msgMedLow": "Bon début ! Continuez le boost pour améliorer vos performances SEO.",
+    "msgMedHigh": "Belle progression ! Vous êtes en bonne voie vers un site entièrement optimisé.",
+    "msgHigh": "Excellent ! Votre site est bien optimisé. Continuez comme ça !"
+  },
+  "cockpit": {
+    "title": "Cockpit",
+    "description": "Gérez votre contenu SEO et vos optimisations d'images",
+    "titles": "Titres",
+    "descriptions": "Descriptions",
+    "keywords": "Mots-clés",
+    "altText": "Texte Alt",
+    "webp": "WebP",
+    "tabs": {
+      "titles": "Titres",
+      "descriptions": "Descriptions",
+      "keywords": "Mots-clés",
+      "alt": "ALT IMAGES",
+      "webp": "Conversion WebP"
+    },
+    "selectedItems": "éléments sélectionnés",
+    "batch": {
+      "generate": "Générer",
+      "convert": "Convertir",
+      "apply": "Appliquer",
+      "unapply": "Restaurer"
+    },
+    "filter": {
+      "label": "Filtre",
+      "options": {
+        "all": "Tous",
+        "generated": "Générés",
+        "converted": "Convertis",
+        "unprocessed": "Non traités",
+        "applied": "Appliqués",
+        "unapplied": "Non appliqués"
+      }
+    },
+    "table": {
+      "preview": "Aperçu",
+      "page": "Page",
+      "file": "Fichier",
+      "date": "Date",
+      "analysisActions": "Analyse & Actions"
+    },
+    "actions": {
+      "generate": "Générer",
+      "regenerate": "Régénérer",
+      "convert": "Convertir",
+      "apply": "Appliquer",
+      "unapply": "Restaurer",
+      "generatePrompt": "Cliquez sur Générer pour obtenir une suggestion IA"
+    },
+    "status": {
+      "applied": "Appliqué",
+      "generated": "Généré",
+      "pending": "En attente",
+      "notBoosted": "Non optimisé",
+      "converted": "Converti",
+      "unprocessed": "Non traité",
+      "waiting": "En attente"
+    },
+    "none": "Aucun",
+    "published": "Publié",
+    "inventory": {
+      "itemsOutOf": "éléments sur",
+      "displayed": "affichés"
+    }
+  },
+  "reporting": {
+    "title": "Rapports GSC",
+    "description": "Analysez vos performances organiques avec Google Search Console",
+    "connectTitle": "Google Search Console",
+    "connected": "Connecté — réception des données",
+    "disconnected": "Connectez-vous pour voir vos métriques SEO",
+    "connectBtn": "Se connecter à GSC",
+    "disconnectBtn": "Déconnecter",
+    "connectPrompt": "Connectez-vous à Google Search Console pour consulter vos analyses SEO",
+    "connectPromptDesc": "Suivez les clics, impressions, CTR et positions dans le temps",
+    "export": "Exporter"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "description": "Gérez votre licence, la configuration API et l'utilisation des tokens",
+    "activation": "Activation",
+    "activated": "Plugin activé",
+    "notActivated": "Plugin non activé",
+    "activateBtn": "Activer",
+    "activateTitle": "Activez votre plugin",
+    "activatePlaceholder": "Entrez votre clé de licence",
+    "activating": "Activation...",
+    "cancel": "Annuler",
+    "boostFeatures": "Fonctionnalités Boost",
+    "autoApply": "Application automatique",
+    "all": "Tout",
+    "saveSettings": "Enregistrer les paramètres",
+    "saving": "Enregistrement...",
+    "tokenUsage": "Utilisation des tokens",
+    "titleTokens": "Tokens titres",
+    "descriptionTokens": "Tokens descriptions",
+    "keywordTokens": "Tokens mots-clés",
+    "notActivatedAlert": "Votre plugin n'est pas activé. Activez-le pour débloquer toutes les fonctionnalités boost."
+  },
+  "sync": {
+    "title": "Initialisation de Capston.ai",
+    "doNotClose": "Veuillez ne pas fermer cette page.",
+    "checking": "Calcul des éléments à traiter...",
+    "syncingMeta": "Synchronisation des métadonnées... {{processed}} / {{total}}",
+    "syncingImages": "Synchronisation des images... {{processed}} / {{total}}",
+    "done": "Synchronisation terminée !",
+    "error": "Une erreur est survenue lors de la synchronisation.",
+    "goToDashboard": "Aller au tableau de bord",
+    "retry": "Réessayer"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "noData": "Aucune donnée disponible",
+    "noItems": "Aucun élément trouvé"
+  },
+  "overview.optimizeEverything": "Optimiser tout en 1 clic",
+  "overview.topPriorities": "Principales priorités à corriger",
+  "overview.table.optimize": "Optimiser",
+  "overview.table.type": "Type",
+  "overview.table.count": "Nombre",
+  "overview.table.action": "Action",
+  "overview.kpi.titles": "Méta Titres",
+  "overview.kpi.keywords": "Mots-clés principaux",
+  "overview.kpi.unoptimized": "Non optimisé",
+  "overview.kpi.unoptimizedKeywords": "Mots-clés principaux non optimisés",
+  "overview.kpi.unoptimizedAltImages": "Images ALT non optimisées",
+  "overview.kpi.unoptimizedWebpImages": "Images WebP non optimisées",
+  "overview.kpi.unoptimizedDescriptions": "Méta descriptions non optimisées",
+  "overview.kpi.unoptimizedTitles": "Méta titres non optimisés",
+  "overview.kpi.optimized": "Optimisé",
+  "overview.kpi.loading": "Chargement...",
+  "overview.jsonld.title": "JSON-LD (données structurées)",
+  "overview.jsonld.description": "Balises Schema.org — {{missing}} pages manquantes · {{applied}} appliquées",
+  "cockpit.jsonld.title": "JSON-LD (données structurées)",
+  "cockpit.jsonld.description": "Balises Schema.org — certaines pages manquent de JSON-LD",
+  "cockpit.actions.manageJsonLd": "Gérer JSON-LD",
+  "gatekeeper": {
+    "title": "Gatekeeper",
+    "description": "Global Site Guard — SEO & GEO",
+    "tabs": {
+      "robots": "robots.txt",
+      "llms": "llms.txt"
+    },
+    "robots": {
+      "currentLabel": "Fichier actuel",
+      "aiLabel": "Capston AI",
+      "currentDefault": "# Robots.txt introuvable",
+      "generatedHeader": "Généré"
+    },
+    "llms": {
+      "currentLabel": "Fichier actuel",
+      "aiLabel": "Capston AI — GEO",
+      "suggestedDefault": "# Nom du Projet\n\n## Description\nRésumé généré par Capston AI...",
+      "needProcessingTitle": "Traitement additionnel requis",
+      "needProcessingDesc": "Des pages sans métadonnées ont été détectées. Générez d'abord les métadonnées."
+    },
+    "actions": {
+      "generate": "Générer",
+      "apply": "Appliquer",
+      "confirm": "Confirmer",
+      "processManually": "Traiter manuellement"
+    },
+    "status": {
+      "unprocessed": "Non traité",
+      "not applied": "Non appliqué",
+      "applied": "Appliqué"
+    },
+    "confirmTitle": "Confirmer l'action",
+    "confirmMessage": "Êtes-vous sûr de vouloir continuer ? Cette opération peut être irréversible.",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "copy": "Copier dans le presse-papiers",
+    "none": "Aucun"
+  }
+}

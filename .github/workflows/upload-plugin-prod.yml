@@ -1,0 +1,74 @@
+name: Upload plugin zip to PROD
+
+on:
+  release:
+    types: [published, edited]
+
+jobs:
+  upload-plugin-prod:
+    if: github.event.release.target_commitish == 'main'
+    runs-on: [self-hosted, capston-plugins-ci]
+
+    steps:
+      - name: Download release asset
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p release-assets
+
+          TAG_NAME="${{ github.event.release.tag_name }}"
+          VERSIONED_NAME="capstonai-${TAG_NAME}.zip"
+
+          RELEASE_API_URL="https://api.github.com/repos/${{ github.repository }}/releases/tags/${TAG_NAME}"
+
+          ASSET_URL=$(curl -s \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$RELEASE_API_URL" | jq -r '.assets[] | select(.name | endswith(".zip")) | .url' | head -n 1)
+
+          if [ -z "$ASSET_URL" ] || [ "$ASSET_URL" = "null" ]; then
+            echo "No zip asset found in this release"
+            exit 1
+          fi
+
+          curl -L \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/octet-stream" \
+            "$ASSET_URL" \
+            -o "release-assets/$VERSIONED_NAME"
+
+      - name: Install SSH key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY_UPLOAD_PROD }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.PROD_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload zip to prod VPS
+        run: |
+          TAG_NAME="${{ github.event.release.tag_name }}"
+          VERSIONED_NAME="capstonai-${TAG_NAME}.zip"
+
+          scp "release-assets/$VERSIONED_NAME" \
+            "${{ secrets.VPS_USER_PROD }}@${{ secrets.PROD_HOST }}:${{ secrets.PLUGIN_DOWNLOAD_PATH_PROD }}/$VERSIONED_NAME"
+
+      - name: Update latest.zip symlink on prod
+        run: |
+          TAG_NAME="${{ github.event.release.tag_name }}"
+          VERSIONED_NAME="capstonai-${TAG_NAME}.zip"
+
+          ssh "${{ secrets.VPS_USER_PROD }}@${{ secrets.PROD_HOST }}" "
+            cd '${{ secrets.PLUGIN_DOWNLOAD_PATH_PROD }}' && \
+            ln -sfn '$VERSIONED_NAME' latest.zip
+          "
+      - name: Notify Slack — success
+        if: success()
+        run: |
+          TAG_NAME="${{ github.event.release.tag_name }}"
+          BRANCH="${{ github.event.release.target_commitish }}"
+          RELEASE_URL="${{ github.event.release.html_url }}"
+          curl -X POST -H 'Content-type: application/json' \
+          --data "{
+            \"text\": \"✅ * Nouvelle release ZIP Plugin publiée*\n• *Version :* ${TAG_NAME}\n• *Branche :* ${BRANCH}\n• *Auteur :* ${{ github.actor }}\n• *Release :* ${RELEASE_URL}\"
+          }" \
+          "${{ secrets.SLACK_PLUGINS_RELEASE }}"

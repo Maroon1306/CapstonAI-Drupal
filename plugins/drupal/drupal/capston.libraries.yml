@@ -1,0 +1,9 @@
+app:
+  version: VERSION
+  js:
+    dist/capston.js: { minified: true }
+  css:
+    theme:
+      dist/capston.css: {}
+  dependencies:
+    - core/drupalSettings

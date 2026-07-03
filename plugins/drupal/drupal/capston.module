@@ -1,0 +1,61 @@
+<?php
+
+/**
+ * @file
+ * Capston SEO & Image Optimization module.
+ */
+
+use Drupal\Component\Serialization\Json;
+use Drupal\node\NodeInterface;
+
+/**
+ * Injecte meta keywords dans le head si la node possède une valeur.
+ */
+function capston_page_attachments_alter(array &$attachments) {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (!($node instanceof NodeInterface)) {
+    return;
+  }
+
+  $keywords = '';
+
+  // Metatag field (field_meta_tags) - supporte serialized or JSON payload.
+  if ($node->hasField('field_meta_tags') && !$node->get('field_meta_tags')->isEmpty()) {
+    $raw = $node->get('field_meta_tags')->value ?? '';
+    if ($raw !== '') {
+      $un = @unserialize($raw);
+      if (is_array($un) && !empty($un['keywords'])) {
+        $keywords = $un['keywords'];
+      } else {
+        try {
+          $decoded = Json::decode($raw);
+          if (is_array($decoded) && !empty($decoded['keywords'])) {
+            $keywords = $decoded['keywords'];
+          }
+        } catch (\Exception $e) {
+          // ignore
+        }
+      }
+    }
+  }
+
+  // Champs dédiés fallback.
+  if ($keywords === '') {
+    foreach (['field_meta_keywords', 'field_keywords', 'field_seo_keywords'] as $f) {
+      if ($node->hasField($f) && !$node->get($f)->isEmpty()) {
+        $keywords = $node->get($f)->value;
+        break;
+      }
+    }
+  }
+
+  if ($keywords !== '') {
+    $attachments['#attached']['html_head'][] = [
+      [
+        '#tag' => 'meta',
+        '#attributes' => ['name' => 'keywords', 'content' => $keywords],
+      ],
+      'capston_keywords',
+    ];
+  }
+}

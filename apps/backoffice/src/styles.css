@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@source "./";
+
+@font-face { font-family: "Satoshi"; font-weight: 400; src: url("../../../capstonai-design/assets/fonts/Satoshi-Regular.otf") format("opentype"); }
+@font-face { font-family: "Satoshi"; font-weight: 500; src: url("../../../capstonai-design/assets/fonts/Satoshi-Medium.otf") format("opentype"); }
+@font-face { font-family: "Satoshi"; font-weight: 700; src: url("../../../capstonai-design/assets/fonts/Satoshi-Bold.otf") format("opentype"); }
+@font-face { font-family: "Satoshi"; font-weight: 900; src: url("../../../capstonai-design/assets/fonts/Satoshi-Black.otf") format("opentype"); }
+@font-face { font-family: "Recoleta"; font-weight: 400; src: url("../../../capstonai-design/assets/fonts/Recoleta-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Recoleta"; font-weight: 500; src: url("../../../capstonai-design/assets/fonts/Recoleta-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Recoleta"; font-weight: 600; src: url("../../../capstonai-design/assets/fonts/Recoleta-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Recoleta"; font-weight: 700; src: url("../../../capstonai-design/assets/fonts/Recoleta-Bold.ttf") format("truetype"); }
+
+@theme {
+  --font-satoshi: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-recoleta: "Recoleta", Georgia, serif;
+
+  --color-capston-black: #151515;
+  --color-offwhite: #FDFCFA;
+
+  --color-cream-50: #FFFDF7;
+  --color-cream-100: #FEF3D1;
+  --color-cream-200: #FDE8A6;
+  --color-cream-300: #FBCC4D;
+  --color-cream-400: #F9B42A;
+  --color-cream-500: #F09812;
+  --color-cream-600: #D87A0A;
+  --color-cream-700: #B35E0E;
+  --color-cream-800: #913F10;
+  --color-cream-900: #773312;
+  --color-cream-950: #451A05;
+
+  --color-cblue-50: #F5F7FF;
+  --color-cblue-100: #E8EDFF;
+  --color-cblue-200: #D3DEFF;
+  --color-cblue-400: #8BA6FF;
+  --color-cblue-500: #5E82FF;
+  --color-cblue-600: #3A5EF5;
+  --color-cblue-700: #2C45DB;
+
+  --color-cpink-50: #FFF5F8;
+  --color-cpink-100: #FFEBF0;
+  --color-cpink-200: #FFCBDB;
+  --color-cpink-300: #FF9EBD;
+  --color-cpink-400: #FF6B9E;
+  --color-cpink-500: #FF3D7F;
+  --color-cpink-600: #ED1D65;
+
+  --color-sage: #90A365;
+
+  --shadow-capston-3d: 4px 4px 0px 0px #151515;
+  --shadow-capston-3d-md: 3px 3px 0px 0px #151515;
+  --shadow-capston-3d-sm: 2px 2px 0px 0px #151515;
+  --shadow-capston-3d-xs: 1px 1px 0px 0px #151515;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-satoshi);
+  background-color: var(--color-offwhite);
+  color: var(--color-capston-black);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-recoleta);
+}

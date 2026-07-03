@@ -1,0 +1,53 @@
+{
+  "$schema": "https://unpkg.com/knip@latest/schema.json",
+  "workspaces": {
+    "backend/packages/server": {
+      "entry": [
+        "src/main.ts",
+        "src/**/*.module.ts",
+        "src/**/*.controller.ts",
+        "src/**/*.service.ts",
+        "src/**/*.guard.ts",
+        "src/**/*.middleware.ts",
+        "src/**/*.decorator.ts",
+        "src/**/*.filter.ts",
+        "src/**/*.interceptor.ts",
+        "src/**/*.pipe.ts"
+      ],
+      "project": ["src/**/*.{ts,js}"],
+      "ignore": [
+        "src/_typeorm/migrations/**",
+        "src/_typeorm/datasource.ts",
+        "dist/**"
+      ]
+    },
+    "admin-plugin-frontend": {
+      "entry": [
+        "src/App.{ts,tsx}",
+        "src/index.{ts,tsx}",
+        "index.html",
+        "vite.config.{ts,js}"
+      ],
+      "project": ["src/**/*.{ts,tsx,js,jsx}"],
+      "ignore": ["dist/**"]
+    },
+    "apps/backoffice": {
+      "entry": [
+        "src/main.{ts,tsx}",
+        "src/App.{ts,tsx}",
+        "index.html",
+        "vite.config.{ts,js}"
+      ],
+      "project": ["src/**/*.{ts,tsx,js,jsx}"],
+      "ignore": ["dist/**"]
+    }
+  },
+  "ignoreDependencies": [
+    "@types/*",
+    "reflect-metadata",
+    "rxjs",
+    "@capston/types",
+    "@capston/core",
+    "@capston/ui"
+  ]
+}

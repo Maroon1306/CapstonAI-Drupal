@@ -1,0 +1,179 @@
+{
+  "nav": {
+    "dashboard": "Painel",
+    "cockpit": "Cockpit",
+    "seoMetaBoost": "SEO Meta Boost",
+    "images": "Imagens",
+    "gscReporting": "Relatórios GSC",
+    "settings": "Configurações"
+  },
+  "dashboard": {
+    "title": "Painel",
+    "description": "Visão geral das suas otimizações SEO e de imagens",
+    "boostScore": "Pontuação Boost",
+    "siteAtGlance": "Seu site em um relance",
+    "tokenUsage": "Uso de tokens",
+    "titlesBoosted": "Títulos otimizados",
+    "descriptionsBoosted": "Descrições otimizadas",
+    "keywordsBoosted": "Palavras-chave otimizadas",
+    "altImagesBoosted": "Alt de imagens otimizados",
+    "imagesConverted": "Imagens convertidas",
+    "tokensRemaining": "Tokens restantes",
+    "totalContent": "Conteúdo total",
+    "posts": "Publicações",
+    "pages": "Páginas",
+    "images": "Imagens ({{count}} JPG)",
+    "titleTokens": "Tokens de títulos",
+    "descriptionTokens": "Tokens de descrições",
+    "keywordTokens": "Tokens de palavras-chave"
+  },
+  "boost": {
+    "button": "Otimize seu site em 1 clique",
+    "titles": "Otimizando títulos...",
+    "descriptions": "Otimizando descrições...",
+    "keywords": "Otimizando palavras-chave...",
+    "alt": "Otimizando alt de imagens...",
+    "webp": "Convertendo para WebP...",
+    "complete": "Boost concluído!",
+    "completeDesc": "Todo o conteúdo foi otimizado com sucesso.",
+    "error": "Ocorreu um erro",
+    "errorDesc": "Algo deu errado. Por favor, tente novamente.",
+    "close": "Fechar",
+    "retry": "Tentar novamente",
+    "doNotClose": "Por favor, não feche esta página.",
+    "msgLow": "Seu site tem muito potencial de otimização. Comece a otimizar agora!",
+    "msgMedLow": "Bom começo! Continue otimizando para melhorar seu desempenho SEO.",
+    "msgMedHigh": "Ótimo progresso! Você está no caminho para um site totalmente otimizado.",
+    "msgHigh": "Excelente! Seu site está bem otimizado. Continue assim!"
+  },
+  "cockpit": {
+    "title": "Cockpit",
+    "description": "Gerencie seu conteúdo SEO e otimizações de imagens",
+    "titles": "Títulos",
+    "descriptions": "Descrições",
+    "keywords": "Palavras-chave",
+    "altText": "Texto Alt",
+    "webp": "WebP",
+    "tabs": {
+      "titles": "Títulos",
+      "descriptions": "Descrições",
+      "keywords": "Palavras-chave",
+      "alt": "IMAGENS ALT",
+      "webp": "Conversão WebP"
+    },
+    "selectedItems": "itens selecionados",
+    "batch": {
+      "generate": "Gerar",
+      "convert": "Converter",
+      "apply": "Aplicar",
+      "unapply": "Restaurar"
+    },
+    "filter": {
+      "label": "Filtro",
+      "options": {
+        "all": "Todos",
+        "generated": "Gerados",
+        "converted": "Convertidos",
+        "unprocessed": "Não processados",
+        "applied": "Aplicados",
+        "unapplied": "Não aplicados"
+      }
+    },
+    "table": {
+      "preview": "Visualizar",
+      "page": "Página",
+      "file": "Arquivo",
+      "date": "Data",
+      "analysisActions": "Análise & Ações"
+    },
+    "actions": {
+      "generate": "Gerar",
+      "regenerate": "Regenerar",
+      "convert": "Converter",
+      "apply": "Aplicar",
+      "unapply": "Restaurar",
+      "generatePrompt": "Clique em Gerar para obter sugestão IA"
+    },
+    "status": {
+      "applied": "Aplicado",
+      "generated": "Gerado",
+      "pending": "Pendente",
+      "notBoosted": "Não otimizado",
+      "converted": "Convertido",
+      "unprocessed": "Não processado",
+      "waiting": "Aguardando"
+    },
+    "none": "Nenhum",
+    "published": "Publicado",
+    "inventory": {
+      "itemsOutOf": "itens de",
+      "displayed": "exibidos"
+    }
+  },
+  "reporting": {
+    "title": "Relatórios GSC",
+    "description": "Analise seu desempenho orgânico com o Google Search Console",
+    "connectTitle": "Google Search Console",
+    "connected": "Conectado — recebendo dados",
+    "disconnected": "Conecte-se para ver suas métricas SEO",
+    "connectBtn": "Conectar ao GSC",
+    "disconnectBtn": "Desconectar",
+    "connectPrompt": "Conecte-se ao Google Search Console para ver suas análises SEO",
+    "connectPromptDesc": "Acompanhe cliques, impressões, CTR e posição ao longo do tempo",
+    "export": "Exportar"
+  },
+  "settings": {
+    "title": "Configurações",
+    "description": "Gerencie sua licença, configuração de API e uso de tokens",
+    "activation": "Ativação",
+    "activated": "Plugin ativado",
+    "notActivated": "Plugin não ativado",
+    "activateBtn": "Ativar",
+    "activateTitle": "Ative seu plugin",
+    "activatePlaceholder": "Insira sua chave de licença",
+    "activating": "Ativando...",
+    "cancel": "Cancelar",
+    "boostFeatures": "Funcionalidades Boost",
+    "autoApply": "Aplicar automaticamente",
+    "all": "Tudo",
+    "saveSettings": "Salvar configurações",
+    "saving": "Salvando...",
+    "tokenUsage": "Uso de tokens",
+    "titleTokens": "Tokens de títulos",
+    "descriptionTokens": "Tokens de descrições",
+    "keywordTokens": "Tokens de palavras-chave",
+    "notActivatedAlert": "Seu plugin não está ativado. Ative-o para desbloquear todas as funcionalidades boost."
+  },
+  "sync": {
+    "title": "Initialisation de Capston.ai",
+    "doNotClose": "Por favor, não feche esta página.",
+    "checking": "Calculando itens a processar...",
+    "syncingMeta": "Sincronizando metadados... {{processed}} / {{total}}",
+    "syncingImages": "Sincronizando imagens... {{processed}} / {{total}}",
+    "done": "Sincronização concluída!",
+    "error": "Ocorreu um erro durante a sincronização.",
+    "goToDashboard": "Ir para o painel",
+    "retry": "Tentar novamente"
+  },
+  "common": {
+    "loading": "Carregando...",
+    "noData": "Nenhum dado disponível",
+    "noItems": "Nenhum item encontrado"
+  },
+  "overview.optimizeEverything": "Otimizar tudo com 1 clique",
+  "overview.topPriorities": "Principais prioridades para corrigir",
+  "overview.table.optimize": "Otimizar",
+  "overview.table.type": "Tipo",
+  "overview.table.count": "Quantidade",
+  "overview.table.action": "Ação",
+  "overview.kpi.titles": "Meta Títulos",
+  "overview.kpi.keywords": "Palavras-chave principais",
+  "overview.kpi.unoptimized": "Não otimizado",
+  "overview.kpi.unoptimizedKeywords": "Palavras-chave principais não otimizadas",
+  "overview.kpi.unoptimizedAltImages": "Imagens ALT não otimizadas",
+  "overview.kpi.unoptimizedWebpImages": "Imagens WebP não otimizadas",
+  "overview.kpi.unoptimizedDescriptions": "Meta descrições não otimizadas",
+  "overview.kpi.unoptimizedTitles": "Meta títulos não otimizados",
+  "overview.kpi.optimized": "Otimizado",
+  "overview.kpi.loading": "Carregando..."
+}

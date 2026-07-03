@@ -1,0 +1,16 @@
+{
+  "name": "@capston/plugin-odoo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "echo 'TODO: configure build'",
+    "dev": "echo 'TODO: configure dev'",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@capston/types": "workspace:*",
+    "@capston/core": "workspace:*",
+    "@capston/ui": "workspace:*"
+  }
+}

@@ -1,0 +1,26 @@
+# .gitleaks.toml
+# Gitleaks configuration for capston-plugins
+# Docs: https://github.com/gitleaks/gitleaks#configuration
+
+title = "Capston.ai - Gitleaks Config"
+
+[allowlist]
+description = "Known false positives — test fixtures, doc examples, CI keys"
+
+paths = [
+    "tests/fixtures/.*",
+    "tests/.*\\.json",
+    "docs/.*",
+    "\\.env\\.example",
+]
+
+regexes = [
+    "pk_test_[a-zA-Z0-9]+",
+    "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+]
+
+[[rules]]
+id = "generic-api-key"
+
+  [rules.allowlist]
+  commits = ["890e7b09e7dd7bf2c091d0d2965075b6a6bf8af3"]

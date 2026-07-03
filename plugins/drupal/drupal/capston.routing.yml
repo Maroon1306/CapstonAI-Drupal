@@ -1,0 +1,532 @@
+# Admin dashboard
+capston.admin:
+  path: '/admin/config/capston'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CapstonController::dashboard'
+    _title: 'Capston SEO'
+  requirements:
+    _permission: 'administer capston'
+
+# API Routes for content
+capston.api.stats:
+  path: '/admin/capston/api/stats'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::stats'
+  requirements:
+    _permission: 'administer capston'
+  options:
+    no_cache: TRUE
+
+capston.api.count:
+  path: '/admin/capston/api/count'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::count'
+  requirements:
+    _permission: 'administer capston'
+  options:
+    no_cache: TRUE
+
+capston.api.nodes:
+  path: '/admin/capston/api/nodes'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::nodes'
+  requirements:
+    _permission: 'administer capston'
+  options:
+    no_cache: TRUE
+
+capston.api.images:
+  path: '/admin/capston/api/images'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::images'
+  requirements:
+    _permission: 'administer capston'
+  options:
+    no_cache: TRUE
+
+# SEO Meta routes
+capston.api.titles:
+  path: '/admin/capston/api/titles'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::titles'
+  requirements:
+    _permission: 'access content'
+
+capston.api.descriptions:
+  path: '/admin/capston/api/descriptions'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::descriptions'
+  requirements:
+    _permission: 'access content'
+
+capston.api.keywords:
+  path: '/admin/capston/api/keywords'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::keywords'
+  requirements:
+    _permission: 'access content'
+
+capston.api.alt_images:
+  path: '/admin/capston/api/alt-images'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::altImages'
+  requirements:
+    _permission: 'access content'
+
+capston.api.converted_images:
+  path: '/admin/capston/api/converted-images'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::convertedImages'
+  requirements:
+    _permission: 'access content'
+
+# Apply/Unapply Meta routes (single)
+capston.api.apply_meta:
+  path: '/admin/capston/api/apply/meta'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::applyMeta'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+    _csrf_request_header_token: 'TRUE'
+
+capston.api.unapply_meta:
+  path: '/admin/capston/api/unapply/meta'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::unapplyMeta'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+    _csrf_request_header_token: 'TRUE'
+
+capston.api.apply_alt:
+  path: '/admin/capston/api/apply/alt'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::applyAlt'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+    _csrf_request_header_token: 'TRUE'
+
+capston.api.apply_batch:
+  path: '/admin/capston/api/apply/batch'
+  defaults:
+    _controller: '\Drupal\capston\Controller\ApiController::applyBatch'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+    _csrf_request_header_token: 'TRUE'
+
+# License routes
+capston.api.activate_license:
+  path: '/admin/capston/api/activate-license'
+  defaults:
+    _controller: '\Drupal\capston\Controller\LicenseController::activateLicense'
+    _title: 'Activate License'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+  options:
+    no_cache: TRUE
+
+capston.api.license_status:
+  path: '/admin/capston/api/license-status'
+  defaults:
+    _controller: '\Drupal\capston\Controller\LicenseController::getLicenseStatus'
+    _title: 'License Status'
+  methods: [GET]
+  requirements:
+    _permission: 'administer capston'
+
+# ==================== COCKPIT BOOST ROUTES (Individual) ====================
+capston.api.boost.title:
+  path: '/admin/capston/api/boost/title'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::boostTitle'
+    _title: 'Boost Title'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.boost.description:
+  path: '/admin/capston/api/boost/description'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::boostDescription'
+    _title: 'Boost Description'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.boost.keyword:
+  path: '/admin/capston/api/boost/keyword'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::boostKeyword'
+    _title: 'Boost Keyword'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.boost.alt:
+  path: '/admin/capston/api/boost/alt'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::boostAlt'
+    _title: 'Boost ALT Image'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.boost.webp:
+  path: '/admin/capston/api/boost/webp'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::convertWebp'
+    _title: 'Convert to WebP'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+# ==================== COCKPIT BOOST ROUTES (Multiple/Batch) ====================
+capston.api.boost.title.multiple:
+  path: '/admin/capston/api/boost/title/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::boostTitleMultiple'
+    _title: 'Boost Multiple Titles'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.boost.description.multiple:
+  path: '/admin/capston/api/boost/description/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::boostDescriptionMultiple'
+    _title: 'Boost Multiple Descriptions'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.boost.keyword.multiple:
+  path: '/admin/capston/api/boost/keyword/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::boostKeywordMultiple'
+    _title: 'Boost Multiple Keywords'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.boost.alt.multiple:
+  path: '/admin/capston/api/boost/alt/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::boostAltMultiple'
+    _title: 'Boost Multiple ALT Images'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.boost.webp.multiple:
+  path: '/admin/capston/api/boost/webp/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::convertWebpMultiple'
+    _title: 'Convert Multiple to WebP'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+# ==================== COCKPIT APPLY ROUTES (Individual) =======================
+capston.api.apply.title:
+  path: '/admin/capston/api/apply/title'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyTitle'
+    _title: 'Apply Title'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.apply.description:
+  path: '/admin/capston/api/apply/description'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyDescription'
+    _title: 'Apply Description'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.apply.keyword:
+  path: '/admin/capston/api/apply/keyword'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyKeyword'
+    _title: 'Apply Keyword'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.apply.alt:
+  path: '/admin/capston/api/apply/alt'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyAlt'
+    _title: 'Apply ALT'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.apply.webp:
+  path: '/admin/capston/api/apply/webp'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyWebp'
+    _title: 'Apply WebP'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+# ==================== COCKPIT APPLY ROUTES (Multiple/Batch) =======================
+capston.api.apply.title.multiple:
+  path: '/admin/capston/api/apply/title/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyTitleMultiple'
+    _title: 'Apply Multiple Titles'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.apply.description.multiple:
+  path: '/admin/capston/api/apply/description/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyDescriptionMultiple'
+    _title: 'Apply Multiple Descriptions'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.apply.keyword.multiple:
+  path: '/admin/capston/api/apply/keyword/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyKeywordMultiple'
+    _title: 'Apply Multiple Keywords'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.apply.alt.multiple:
+  path: '/admin/capston/api/apply/alt/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyAltMultiple'
+    _title: 'Apply Multiple ALT Images'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.apply.webp.multiple:
+  path: '/admin/capston/api/apply/webp/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::applyWebpMultiple'
+    _title: 'Apply Multiple WebP'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+# ==================== COCKPIT UNAPPLY ROUTES ====================
+capston.api.unapply.title:
+  path: '/admin/capston/api/unapply/title'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyTitle'
+    _title: 'Unapply Title'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.unapply.description:
+  path: '/admin/capston/api/unapply/description'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyDescription'
+    _title: 'Unapply Description'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.unapply.keyword:
+  path: '/admin/capston/api/unapply/keyword'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyKeyword'
+    _title: 'Unapply Keyword'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.unapply.alt:
+  path: '/admin/capston/api/unapply/alt'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyAlt'
+    _title: 'Unapply ALT'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.unapply.webp:
+  path: '/admin/capston/api/unapply/webp'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyWebp'
+    _title: 'Unapply WebP'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+# ==================== UNAPPLY MULTIPLE (BATCH RESTORE) ====================
+capston.api.unapply.title.multiple:
+  path: '/admin/capston/api/unapply/title/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyTitleMultiple'
+    _title: 'Unapply Multiple Titles'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.unapply.description.multiple:
+  path: '/admin/capston/api/unapply/description/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyDescriptionMultiple'
+    _title: 'Unapply Multiple Descriptions'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+# Unapply Multiple Keywords
+capston.api.unapply.keyword.multiple:
+  path: '/admin/capston/api/unapply/keyword/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyKeywordMultiple'
+    _title: 'Unapply Multiple Keywords'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.unapply.alt.multiple:
+  path: '/admin/capston/api/unapply/alt/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyAltMultiple'
+    _title: 'Unapply Multiple ALT Images'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.unapply.webp.multiple:
+  path: '/admin/capston/api/unapply/webp/multiple'
+  defaults:
+    _controller: '\Drupal\capston\Controller\CockpitController::unapplyWebpMultiple'
+    _title: 'Unapply Multiple WebP'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+  
+# Route pour vérifier le statut du client
+capston.api.customer_check:
+  path: '/admin/capston/api/customer/check'
+  defaults:
+    _controller: '\Drupal\capston\Controller\LicenseController::checkCustomerStatus'
+    _title: 'Check Customer Status'
+  methods: [GET]
+  requirements:
+    _permission: 'administer capston'
+  options:
+    no_cache: TRUE
+
+
+# Dashboard Batch Boost
+capston.api.batch_boost:
+  path: '/admin/capston/api/batch-boost'
+  defaults:
+    _controller: '\Drupal\capston\Controller\DashboardController::batchBoost'
+    _title: 'Batch Boost'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+# ==================== LLMS.TXT ROUTES ====================
+capston.api.llms.check:
+  path: '/admin/capston/api/llms/check'
+  defaults:
+    _controller: '\Drupal\capston\Controller\LlmsController::checkLlmsStatus'
+    _format: 'json'
+  methods: [GET]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.llms.prepare:
+  path: '/admin/capston/api/llms/prepare'
+  defaults:
+    _controller: '\Drupal\capston\Controller\LlmsController::prepareForLlms'
+    _format: 'json'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.llms.generate:
+  path: '/admin/capston/api/llms/generate'
+  defaults:
+    _controller: '\Drupal\capston\Controller\LlmsController::generateLlms'
+    _format: 'json'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.llms.content:
+  path: '/admin/capston/api/llms/content'
+  defaults:
+    _controller: '\Drupal\capston\Controller\LlmsController::getLlmsContent'
+    _format: 'json'
+  methods: [GET]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.llms.deploy:
+  path: '/admin/capston/api/llms/deploy'
+  defaults:
+    _controller: '\Drupal\capston\Controller\LlmsController::deployLlms'
+    _format: 'json'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.serve.llms:
+  path: '/llms.txt'
+  defaults:
+    _controller: '\Drupal\capston\Controller\LlmsController::serveLlmsFile'
+    _format: 'text/plain'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+
+# ==================== ROBOTS.TXT ROUTES ====================
+capston.api.robots.generate:
+  path: '/admin/capston/api/robots/generate'
+  defaults:
+    _controller: '\Drupal\capston\Controller\RobotsController::generateRobots'
+    _format: 'json'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.robots.content:
+  path: '/admin/capston/api/robots/content'
+  defaults:
+    _controller: '\Drupal\capston\Controller\RobotsController::getRobotsContent'
+    _format: 'json'
+  methods: [GET]
+  requirements:
+    _permission: 'administer capston'
+
+capston.api.robots.deploy:
+  path: '/admin/capston/api/robots/deploy'
+  defaults:
+    _controller: '\Drupal\capston\Controller\RobotsController::deployRobots'
+    _format: 'json'
+  methods: [POST]
+  requirements:
+    _permission: 'administer capston'
+
+capston.serve.robots:
+  path: '/robots.txt'
+  defaults:
+    _controller: '\Drupal\capston\Controller\RobotsController::serveRobotsFile'
+    _format: 'text/plain'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+

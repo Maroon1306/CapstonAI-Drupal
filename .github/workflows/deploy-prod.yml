@@ -1,0 +1,83 @@
+name: Deploy Plugins Production
+
+on:
+  workflow_run:
+    workflows: ["Plugin CI"]
+    types:
+      - completed
+
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-plugins-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event_name == 'workflow_run' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main'
+      )
+    runs-on: [self-hosted, capston-plugins-ci]
+
+    steps:
+      - name: Deploy plugins production via SSH
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ secrets.PROD_HOST }}
+          username: deploy
+          key: ${{ secrets.PROD_SSH_KEY }}
+          script: |
+            set -e
+            cd ~/capston-plugins
+
+            eval "$(ssh-agent -s)"
+            ssh-add ~/.ssh/capston_plugins_key
+            export GIT_SSH_COMMAND="ssh -i ~/.ssh/capston_plugins_key -o IdentitiesOnly=yes"
+
+            ssh -i ~/.ssh/capston_plugins_key -o IdentitiesOnly=yes -T git@github.com || true
+
+            git fetch origin
+            git checkout main
+            git reset --hard origin/main
+
+
+            docker compose --profile prod up -d --build
+
+            echo "Waiting for plugins production health check..."
+            sleep 20
+
+            for i in {1..30}; do
+              code=$(curl -s -o /dev/null -w "%{http_code}" https://plugins.capston.ai/health || true)
+
+              if [ "$code" = "200" ] || [ "$code" = "302" ] || [ "$code" = "400" ] || [ "$code" = "401" ] || [ "$code" = "403" ]; then
+                echo "Plugins production is healthy with HTTP $code"
+                exit 0
+              fi
+
+              echo "Attempt $i failed with code $code, retrying in 5s..."
+              docker ps --filter "name=capston_plugin_backend"
+              sleep 5
+            done
+
+            echo "Health check failed after retries"
+            docker compose --profile prod ps
+            docker logs capston_plugin_backend --tail=200 || true
+            exit 1
+
+      - name: Notify Slack (success)
+        if: success()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data "{\"text\":\"✅ Deploy plugins production réussi sur *plugins.capston.ai* par *${GITHUB_ACTOR}*\"}" \
+          ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify Slack (failure)
+        if: failure()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data "{\"text\":\"❌ Deploy plugins production échoué sur *plugins.capston.ai* - lancé par *${GITHUB_ACTOR}*\"}" \
+          ${{ secrets.SLACK_WEBHOOK_URL }}

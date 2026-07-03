@@ -1,0 +1,14 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="28" fill="url(#paint0_linear)" />
+  <!-- Lettre T -->
+  <path d="M20 22H44" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 22V40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <!-- Étoile boost -->
+  <path d="M44 42L45.5 45.5H49L46 48L47.2 52L44 49.5L40.8 52L42 48L39 45.5H42.5L44 42Z" fill="white"/>
+  <defs>
+    <linearGradient id="paint0_linear" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#73BAFB"/>
+      <stop offset="1" stop-color="#5119B7"/>
+    </linearGradient>
+  </defs>
+</svg>

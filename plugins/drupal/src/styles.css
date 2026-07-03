@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+@source "../../../packages/core/src";
+
+@font-face { font-family: "Satoshi"; font-weight: 400; src: url("../../../capstonai-design/assets/fonts/Satoshi-Regular.otf") format("opentype"); }
+@font-face { font-family: "Satoshi"; font-weight: 500; src: url("../../../capstonai-design/assets/fonts/Satoshi-Medium.otf") format("opentype"); }
+@font-face { font-family: "Satoshi"; font-weight: 700; src: url("../../../capstonai-design/assets/fonts/Satoshi-Bold.otf") format("opentype"); }
+@font-face { font-family: "Satoshi"; font-weight: 900; src: url("../../../capstonai-design/assets/fonts/Satoshi-Black.otf") format("opentype"); }
+@font-face { font-family: "Recoleta"; font-weight: 400; src: url("../../../capstonai-design/assets/fonts/Recoleta-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Recoleta"; font-weight: 500; src: url("../../../capstonai-design/assets/fonts/Recoleta-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Recoleta"; font-weight: 600; src: url("../../../capstonai-design/assets/fonts/Recoleta-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Recoleta"; font-weight: 700; src: url("../../../capstonai-design/assets/fonts/Recoleta-Bold.ttf") format("truetype"); }
+
+@theme {
+  --font-satoshi: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-recoleta: "Recoleta", Georgia, serif;
+
+  --color-capston-black: #151515;
+  --color-offwhite: #FDFCFA;
+
+  --color-cream-50: #FFFDF7;
+  --color-cream-100: #FEF3D1;
+  --color-cream-200: #FDE8A6;
+  --color-cream-300: #FBCC4D;
+  --color-cream-400: #F9B42A;
+  --color-cream-500: #F09812;
+  --color-cream-600: #D87A0A;
+  --color-cream-700: #B35E0E;
+  --color-cream-800: #913F10;
+  --color-cream-900: #773312;
+  --color-cream-950: #451A05;
+
+  --color-cblue-50: #F5F7FF;
+  --color-cblue-100: #E8EDFF;
+  --color-cblue-200: #D3DEFF;
+  --color-cblue-400: #8BA6FF;
+  --color-cblue-500: #5E82FF;
+  --color-cblue-600: #3A5EF5;
+  --color-cblue-700: #2C45DB;
+
+  --color-cpink-50: #FFF5F8;
+  --color-cpink-100: #FFEBF0;
+  --color-cpink-200: #FFCBDB;
+  --color-cpink-300: #FF9EBD;
+  --color-cpink-400: #FF6B9E;
+  --color-cpink-500: #FF3D7F;
+  --color-cpink-600: #ED1D65;
+
+  --color-sage: #90A365;
+
+  --shadow-capston-3d: 4px 4px 0px 0px #151515;
+  --shadow-capston-3d-md: 3px 3px 0px 0px #151515;
+  --shadow-capston-3d-sm: 2px 2px 0px 0px #151515;
+  --shadow-capston-3d-xs: 1px 1px 0px 0px #151515;
+}
+
+/* Override Drupal admin theme padding for Capston page */
+.layout-container:has(#capston-root) {
+  padding: 0;
+  max-width: 100%;
+}
+
+.block-system-main-block:has(#capston-root) {
+  margin: 0;
+  padding: 0;
+}
+
+/* Hide default bullets in Capston sidebar */
+nav > ul,
+nav ul {
+  list-style: none;
+}
+
+.menu-span {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Ensure li don't show markers and keep layout stable */
+nav li {
+  list-style: none;
+}
+
+/* Make sure buttons inside list take full width and don't cause bullets */
+nav li > button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Optional: enforce sidebar background and remove unexpected glyphs */
+nav {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 1rem;
+}
+
+/* Animations pour Overview et Cockpit */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide { animation: slideIn 0.3s ease-out forwards; }
+
+/* KPI Cards */
+.kpi-card {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+/* Progress bar fill */
+.progress-fill { transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* Action buttons */
+.btn-action {
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0.75rem;
+  transition-property: all;
+  transition-duration: 200ms;
+  box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.1);
+}
+
+.btn-action:active { transform: scale(0.95); }
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #151515; border-radius: 10px; }
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Table spacing utilities */
+.border-separate { border-collapse: separate; }
+.border-spacing-y-2 { border-spacing: 0 0.5rem; }

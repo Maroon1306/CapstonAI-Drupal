@@ -1,0 +1,13 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="28" fill="url(#paint0_linear)" />
+  <!-- Clé -->
+  <path d="M26 38C28.2091 38 30 36.2091 30 34C30 33.2922 29.8367 32.6228 29.5466 32.0245L39 22.5711L41.4289 25L40 26.4289L41.5711 28L43 26.5711L45.4289 29L39 35.4289C38.4021 35.1633 37.7328 35 37 35C34.7909 35 33 36.7909 33 39C33 41.2091 34.7909 43 37 43C39.2091 43 41 41.2091 41 39" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Étoile de boost -->
+  <path d="M18 18L19.5 21.5H23L20 24L21.2 28L18 25.5L14.8 28L16 24L13 21.5H16.5L18 18Z" fill="white"/>
+  <defs>
+    <linearGradient id="paint0_linear" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B76E00"/>
+      <stop offset="1" stop-color="#FFAB00"/>
+    </linearGradient>
+  </defs>
+</svg>

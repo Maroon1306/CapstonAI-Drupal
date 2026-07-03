@@ -1,0 +1,18 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="28" fill="url(#paint0_linear)" />
+  
+  <!-- Icône image -->
+  <rect x="18" y="20" width="28" height="20" rx="2" stroke="white" stroke-width="2" fill-opacity="0.1"/>
+  <path d="M20 36L28 28L36 36L40 32L46 38" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="24" r="2" fill="white"/>
+
+  <!-- Étoile de boost -->
+  <path d="M44 44L45.5 47.5H49L46 50L47.2 54L44 51.5L40.8 54L42 50L39 47.5H42.5L44 44Z" fill="white"/>
+  
+  <defs>
+    <linearGradient id="paint0_linear" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E53935"/>
+      <stop offset="1" stop-color="#B71C1C"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,160 @@
+name: Deploy Plugins Staging
+
+on:
+  workflow_run:
+    workflows: ["Plugin CI"]
+    types:
+      - completed
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-plugins-staging
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event_name == 'workflow_run' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'develop'
+      )
+    runs-on: [self-hosted, capston-plugins-ci]
+
+    steps:
+      - name: Deploy plugins staging via SSH
+        uses: appleboy/ssh-action@v1.2.5
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: deploy
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          command_timeout: 30m
+          envs: SLACK_WEBHOOK_URL,LINEAR_API_KEY
+          script: |
+            set -e
+            cd ~/capston-plugins
+
+            eval "$(ssh-agent -s)"
+            ssh-add ~/.ssh/capston_plugins_key
+            export GIT_SSH_COMMAND="ssh -i ~/.ssh/capston_plugins_key -o IdentitiesOnly=yes"
+
+            ssh -i ~/.ssh/capston_plugins_key -o IdentitiesOnly=yes -T git@github.com || true
+
+            git fetch origin
+            git checkout develop
+            git reset --hard origin/develop
+
+            docker compose --profile prod up -d --build
+
+            # =================================================================
+            # TRIVY — Image vulnerability scan (warning mode)
+            # =================================================================
+            if ! command -v $HOME/trivy &> /dev/null; then
+              echo "Installing Trivy..."
+              wget -q https://github.com/aquasecurity/trivy/releases/download/v0.70.0/trivy_0.70.0_Linux-64bit.tar.gz -O /tmp/trivy.tar.gz
+              tar xz -C $HOME -f /tmp/trivy.tar.gz
+              rm /tmp/trivy.tar.gz
+            fi
+
+            cat > /tmp/count_severity.py << 'PYEOF'
+            import sys, json
+            severity = sys.argv[1]
+            try:
+                data = json.load(sys.stdin)
+                count = sum(1 for r in data.get('Results', []) for v in r.get('Vulnerabilities', []) if v.get('Severity') == severity)
+                print(count)
+            except:
+                print(0)
+            PYEOF
+
+            SLACK_WEBHOOK="$SLACK_WEBHOOK_URL"
+            TOTAL_ISSUES=0
+
+            echo "=== Trivy vulnerability scan (WARNING MODE) ==="
+            for image in capston-plugins-plugin-backend capston-plugins-admin-plugin-frontend; do
+              echo "--- Scanning $image ---"
+              $HOME/trivy image \
+                --severity CRITICAL,HIGH \
+                --ignore-unfixed \
+                --exit-code 0 \
+                --no-progress \
+                "$image:latest" || true
+
+              SCAN_JSON=$($HOME/trivy image \
+                --severity CRITICAL,HIGH \
+                --ignore-unfixed \
+                --exit-code 0 \
+                --format json \
+                --quiet \
+                "$image:latest" 2>/dev/null || echo '{}')
+
+              echo "$SCAN_JSON" > /tmp/trivy-image-$image.json
+
+              CRITICAL_COUNT=$(echo "$SCAN_JSON" | python3 /tmp/count_severity.py CRITICAL)
+              HIGH_COUNT=$(echo "$SCAN_JSON" | python3 /tmp/count_severity.py HIGH)
+
+              if [ "${CRITICAL_COUNT:-0}" -gt 0 ] || [ "${HIGH_COUNT:-0}" -gt 0 ]; then
+                TOTAL_ISSUES=$((TOTAL_ISSUES + CRITICAL_COUNT + HIGH_COUNT))
+                curl -s -X POST -H 'Content-type: application/json' \
+                  --data "{\"text\":\"🚨 *Trivy* — *$image* : *$CRITICAL_COUNT* CRITICAL, *$HIGH_COUNT* HIGH détectée(s) sur staging. Voir les logs GitHub Actions pour le détail.\"}" \
+                  "$SLACK_WEBHOOK" || true
+              fi
+            done
+
+            if [ "${TOTAL_ISSUES:-0}" -eq 0 ]; then
+              echo "No CRITICAL or HIGH vulnerabilities found."
+            fi
+            echo "=== Trivy scan complete ==="
+            # =================================================================
+
+            # =================================================================
+            # LINEAR — Créer les tickets pour les CVE détectées
+            # =================================================================
+            echo "=== Création tickets Linear ==="
+            for image in capston-plugins-plugin-backend capston-plugins-admin-plugin-frontend; do
+              if [ -f "/tmp/trivy-image-$image.json" ]; then
+                LINEAR_API_KEY="$LINEAR_API_KEY" python3 ~/capston-plugins/.github/scripts/create_linear_issues.py \
+                  --json /tmp/trivy-image-$image.json \
+                  --image "$image" \
+                  --repo capston-plugins || true
+              fi
+            done
+            echo "=== Tickets Linear traités ==="
+            # =================================================================
+
+            echo "Waiting for plugins app..."
+            sleep 15
+
+            for i in {1..30}; do
+              code=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:4000 || true)
+              if [ "$code" = "200" ] || [ "$code" = "302" ] || [ "$code" = "400" ] || [ "$code" = "401" ] || [ "$code" = "403" ]; then
+                echo "Plugins staging is responding with HTTP $code"
+                exit 0
+              fi
+              echo "Attempt $i failed with code $code, retrying in 5s..."
+              docker ps --filter "name=capston_plugin_backend"
+              sleep 5
+            done
+
+            echo "Health check failed after retries"
+            docker compose --profile prod ps
+            docker logs capston_plugin_backend --tail=100 || true
+            exit 1
+
+      - name: Notify Slack (success)
+        if: success()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data "{\"text\":\"✅ Deploy plugins staging réussi par *${GITHUB_ACTOR}*\"}" \
+          ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Notify Slack (failure)
+        if: failure()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data "{\"text\":\"❌ Deploy plugins staging échoué - lancé par *${GITHUB_ACTOR}*\"}" \
+          ${{ secrets.SLACK_WEBHOOK_URL }}

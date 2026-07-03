@@ -1,0 +1,21 @@
+{
+  "name": "capston/drupal-plugin",
+  "description": "Capston SEO & Image Optimization powered by AI for Drupal.",
+  "type": "drupal-module",
+  "license": "proprietary",
+  "homepage": "https://capston.ai",
+  "require": {
+    "drupal/core": "^10 || ^11"
+  },
+  "autoload": {
+    "psr-4": {
+      "Drupal\\capston\\": "src/"
+    }
+  },
+  "extra": {
+    "drupal": {
+      "version": "1.0.0",
+      "datestamp": ""
+    }
+  }
+}

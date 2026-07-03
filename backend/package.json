@@ -1,0 +1,28 @@
+{
+  "name": "root",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "migrate": "lerna run --stream migration:run",
+    "watch-deps": "lerna run --parallel build:watch",
+    "server:build": "lerna run --scope=@api/server --stream build",
+    "server:develop": "yarn migrate && yarn server:build && concurrently \"yarn watch-deps\" \"lerna run --scope=@api/server --stream start:dev\"",
+    "server:prod": "yarn migrate && lerna run --scope=@api/server --stream start:prod",
+    "lint": "lerna run --stream lint"
+  },
+  "devDependencies": {
+    "lerna": "^8.2.1"
+  },
+  "dependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "resolutions": {
+    "axios": "^1.16"
+  }
+}

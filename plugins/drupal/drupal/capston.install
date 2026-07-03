@@ -1,0 +1,632 @@
+<?php
+
+/**
+ * Implements hook_schema().
+ */
+function capston_schema() {
+  $schema['capston_optimisations_meta'] = [
+    'description' => 'Stockage des optimisations SEO (titres, descriptions, keywords)',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+        'description' => 'Primary Key',
+      ],
+      'plugin_id' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'Plugin ID CapstonAI',
+      ],
+      'shop_domain' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'Site Drupal (URL)',
+      ],
+      'id_page' => [
+        'type' => 'varchar',
+        'length' => 50,
+        'not null' => TRUE,
+        'description' => 'ID de la page/node',
+      ],
+      'page_type' => [
+        'type' => 'varchar',
+        'length' => 50,
+        'not null' => TRUE,
+        'default' => 'node',
+        'description' => 'Type de page (node, taxonomy, homepage)',
+      ],
+      'url' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'description' => 'URL de la page',
+      ],
+      'meta_type' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+        'description' => 'Type de meta (title, description, keyword)',
+      ],
+      'ancienne_valeur' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'description' => 'Valeur originale avant optimisation',
+      ],
+      'nouvelle_valeur' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'description' => 'Valeur suggérée par IA',
+      ],
+      'statut' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+        'default' => 'generated',
+        'description' => 'Statut: generated, applied, restored',
+      ],
+      'date_creation' => [
+        'type' => 'int',
+        'not null' => FALSE,
+        'description' => 'Date de création (timestamp)',
+      ],
+      'date_appliquee' => [
+        'type' => 'int',
+        'not null' => FALSE,
+        'description' => "Date d'application (timestamp)",
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'shop_domain_idx' => ['shop_domain'],
+      'id_page_idx' => ['id_page'],
+      'statut_idx' => ['statut'],
+    ],
+  ];
+
+  $schema['capston_optimisations_images'] = [
+    'description' => 'Stockage des optimisations images (ALT et WebP)',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+        'description' => 'Primary Key',
+      ],
+      'plugin_id' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'Plugin ID CapstonAI',
+      ],
+      'shop_domain' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'description' => 'Site Drupal (URL)',
+      ],
+      'id_page' => [
+        'type' => 'varchar',
+        'length' => 50,
+        'not null' => TRUE,
+        'description' => 'ID de la page/node',
+      ],
+      'id_image' => [
+        'type' => 'varchar',
+        'length' => 50,
+        'not null' => TRUE,
+        'description' => "ID de l'image (fid)",
+      ],
+      'image_url' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'description' => "URL de l'image originale",
+      ],
+      'page_url' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'description' => 'URL de la page contenant l\'image',
+      ],
+      'ancien_alt' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'description' => 'ALT original',
+      ],
+      'nouvel_alt' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'description' => 'Nouvel ALT suggéré',
+      ],
+      'ancienne_image_url' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'description' => "URL de l'image originale (pour restauration)",
+      ],
+      'new_webp_url' => [
+        'type' => 'text',
+        'not null' => FALSE,
+        'description' => "URL de l'image convertie en WebP",
+      ],
+      'statut' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+        'default' => 'generated',
+        'description' => 'Statut global: generated, applied',
+      ],
+      'statut_alt' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+        'default' => 'generated',
+        'description' => 'Statut ALT: generated, applied',
+      ],
+      'statut_webp' => [
+        'type' => 'varchar',
+        'length' => 20,
+        'not null' => TRUE,
+        'default' => 'generated',
+        'description' => 'Statut WebP: generated, applied',
+      ],
+      'date_creation' => [
+        'type' => 'int',
+        'not null' => FALSE,
+        'description' => 'Date de création (timestamp)',
+      ],
+      'date_appliquee' => [
+        'type' => 'int',
+        'not null' => FALSE,
+        'description' => "Date d'application (timestamp)",
+      ],
+      'date_appliquee_alt' => [
+        'type' => 'int',
+        'not null' => FALSE,
+        'description' => "Date d'application ALT (timestamp)",
+      ],
+      'date_appliquee_webp' => [
+        'type' => 'int',
+        'not null' => FALSE,
+        'description' => "Date d'application WebP (timestamp)",
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'shop_domain_idx' => ['shop_domain'],
+      'id_page_idx' => ['id_page'],
+      'id_image_idx' => ['id_image'],
+      'statut_alt_idx' => ['statut_alt'],
+      'statut_webp_idx' => ['statut_webp'],
+    ],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Implements hook_install().
+ */
+function capston_install() {
+  // Créer les tables
+  $schema = capston_schema();
+  
+  foreach ($schema as $table_name => $table_schema) {
+    if (!\Drupal::database()->schema()->tableExists($table_name)) {
+      \Drupal::database()->schema()->createTable($table_name, $table_schema);
+      \Drupal::logger('capston')->notice('Created table: @table', ['@table' => $table_name]);
+    }
+  }
+  
+  \Drupal::logger('capston')->notice('Capston installation started.');
+  
+  // Récupérer l'URL du site Drupal
+  $site_url = \Drupal::request()->getSchemeAndHttpHost() . \Drupal::request()->getBasePath();
+  
+  // Vérifier si un plugin_id existe déjà dans la base de données
+  $existing_plugin_id = \Drupal::state()->get('capston.plugin_id');
+  
+  if ($existing_plugin_id) {
+    \Drupal::logger('capston')->notice('Plugin ID already exists: @plugin_id', ['@plugin_id' => $existing_plugin_id]);
+    
+    // Réactiver le client existant
+    $reactivate_result = _capston_activate_customer($existing_plugin_id);
+    
+    if ($reactivate_result['success']) {
+      \Drupal::logger('capston')->notice('Customer reactivated successfully. Plugin ID: @plugin_id', [
+        '@plugin_id' => $existing_plugin_id,
+      ]);
+    } else {
+      \Drupal::logger('capston')->error('Failed to reactivate customer: @error', [
+        '@error' => $reactivate_result['error'] ?? 'Unknown error',
+        '@plugin_id' => $existing_plugin_id,
+      ]);
+    }
+    
+    \Drupal::logger('capston')->notice('Capston installation completed (existing plugin).');
+    return;
+  }
+  
+  // Aucun plugin_id existant, créer un nouveau client
+  $result = _capston_create_and_activate_customer($site_url);
+  
+  if ($result['success']) {
+    \Drupal::state()->set('capston.plugin_id', $result['pluginId']);
+    \Drupal::logger('capston')->notice('Customer created and activated successfully. Plugin ID: @plugin_id', [
+      '@plugin_id' => $result['pluginId'],
+    ]);
+  } else {
+    \Drupal::logger('capston')->error('Failed to create/activate customer: @error', [
+      '@error' => $result['error'] ?? 'Unknown error',
+    ]);
+    
+    $fallback_plugin_id = md5($site_url . 'capston' . time());
+    \Drupal::state()->set('capston.plugin_id', $fallback_plugin_id);
+    \Drupal::logger('capston')->warning('Using fallback plugin ID: @plugin_id', [
+      '@plugin_id' => $fallback_plugin_id,
+    ]);
+  }
+  
+  \Drupal::logger('capston')->notice('Capston installation completed.');
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function capston_uninstall() {
+  // Récupérer le plugin_id
+  $plugin_id = \Drupal::state()->get('capston.plugin_id');
+  
+  if ($plugin_id) {
+    $result = _capston_uninstall_customer($plugin_id);
+    
+    if ($result['success']) {
+      \Drupal::logger('capston')->notice('Customer marked as uninstalled in CapstonAI. Plugin ID: @plugin_id', [
+        '@plugin_id' => $plugin_id,
+      ]);
+    } else {
+      \Drupal::logger('capston')->error('Failed to mark customer as uninstalled in CapstonAI: @error', [
+        '@error' => $result['error'] ?? 'Unknown error',
+        '@plugin_id' => $plugin_id,
+      ]);
+    }
+  }
+  
+  // Supprimer les tables
+  $schema = capston_schema();
+  foreach (array_keys($schema) as $table_name) {
+    if (\Drupal::database()->schema()->tableExists($table_name)) {
+      \Drupal::database()->schema()->dropTable($table_name);
+      \Drupal::logger('capston')->notice('Dropped table: @table', ['@table' => $table_name]);
+    }
+  }
+  
+  // On ne supprime PAS le plugin_id du state pour permettre la réinstallation
+  \Drupal::logger('capston')->notice('Capston uninstalled.');
+}
+
+/**
+ * Désinstalle un client chez l'API distante.
+ */
+function _capston_uninstall_customer($pluginId) {
+  if (empty($pluginId)) {
+    return ['success' => false, 'error' => 'PluginId manquant'];
+  }
+  
+  $api_base_url = getenv('CAPSTON_API_URL') ?: 'https://plugins.capstn.dev';
+  $endpoint = $api_base_url . '/customer/uninstall/' . $pluginId;
+  
+  try {
+    $client = \Drupal::httpClient();
+    $response = $client->put($endpoint, [
+      'headers' => [
+        'Accept' => 'application/json',
+        'Content-Type' => 'application/json',
+      ],
+      'timeout' => 30,
+    ]);
+    
+    $status_code = $response->getStatusCode();
+    $response_data = json_decode($response->getBody()->getContents(), true);
+    
+    if ($status_code >= 200 && $status_code < 300) {
+      return [
+        'success' => true,
+        'message' => 'Client marqué comme désinstallé chez CapstonAI',
+        'pluginId' => $pluginId,
+        'apiResponse' => $response_data,
+      ];
+    } else {
+      return [
+        'success' => false,
+        'error' => 'HTTP error: ' . $status_code,
+        'pluginId' => $pluginId,
+      ];
+    }
+  } catch (\Exception $e) {
+    \Drupal::logger('capston')->error('Uninstall customer error: @error', ['@error' => $e->getMessage()]);
+    return [
+      'success' => false,
+      'error' => 'Erreur connexion CapstonAI: ' . $e->getMessage(),
+      'pluginId' => $pluginId,
+    ];
+  }
+}
+
+/**
+ * Crée un client chez l'API distante.
+ */
+function _capston_create_customer($siteUrl, $isFreemium = false) {
+  $api_base_url = getenv('CAPSTON_API_URL') ?: 'https://plugins.capstn.dev';
+  $endpoint = $api_base_url . '/customer';
+  
+  $payload = [
+    'siteUrl' => $siteUrl,
+    'siteDescription' => 'Site Drupal: ' . $siteUrl,
+    'isFreemium' => $isFreemium,
+    'appType' => 'drupal',
+  ];
+  
+  try {
+    $client = \Drupal::httpClient();
+    $response = $client->post($endpoint, [
+      'json' => $payload,
+      'headers' => [
+        'Accept' => 'application/json',
+        'Content-Type' => 'application/json',
+      ],
+      'timeout' => 30,
+    ]);
+    
+    $status_code = $response->getStatusCode();
+    $response_data = json_decode($response->getBody()->getContents(), true);
+    
+    if ($status_code >= 200 && $status_code < 300) {
+      if (isset($response_data['status']) && $response_data['status'] === 'success' 
+          && isset($response_data['data']['pluginId'])) {
+        return [
+          'success' => true,
+          'pluginId' => $response_data['data']['pluginId'],
+          'message' => 'Customer created successfully',
+          'action' => 'created',
+        ];
+      } elseif (isset($response_data['message']) && $response_data['message'] === 'Website_already_exists') {
+        // Si le site existe déjà, on essaie de récupérer le pluginId existant
+        $check_result = _capston_check_existing_customer($siteUrl);
+        if ($check_result['success'] && !empty($check_result['pluginId'])) {
+          return [
+            'success' => true,
+            'pluginId' => $check_result['pluginId'],
+            'message' => 'Existing customer found',
+            'action' => 'existing',
+          ];
+        }
+        
+        $fallback_plugin_id = md5($siteUrl . 'capston_' . time());
+        return [
+          'success' => true,
+          'pluginId' => $fallback_plugin_id,
+          'message' => 'Customer created locally (website already exists in CapstonAI)',
+          'action' => 'fallback_existing',
+        ];
+      } else {
+        return [
+          'success' => false,
+          'error' => $response_data['message'] ?? 'Unknown error from API',
+        ];
+      }
+    } else {
+      return [
+        'success' => false,
+        'error' => 'HTTP error: ' . $status_code,
+      ];
+    }
+  } catch (\Exception $e) {
+    \Drupal::logger('capston')->error('Create customer error: @error', ['@error' => $e->getMessage()]);
+    return [
+      'success' => false,
+      'error' => $e->getMessage(),
+    ];
+  }
+}
+
+/**
+ * Vérifie si un client existe déjà pour ce site.
+ */
+function _capston_check_existing_customer($siteUrl) {
+  $api_base_url = getenv('CAPSTON_API_URL') ?: 'https://plugins.capstn.dev';
+  $endpoint = $api_base_url . '/customer/check-by-site?siteUrl=' . urlencode($siteUrl);
+  
+  try {
+    $client = \Drupal::httpClient();
+    $response = $client->get($endpoint, [
+      'headers' => ['Accept' => 'application/json'],
+      'timeout' => 30,
+    ]);
+    
+    $response_data = json_decode($response->getBody()->getContents(), true);
+    
+    if ($response->getStatusCode() >= 200 && $response->getStatusCode() < 300 &&
+        isset($response_data['status']) && $response_data['status'] === 'success' &&
+        isset($response_data['data']['pluginId'])) {
+      return [
+        'success' => true,
+        'pluginId' => $response_data['data']['pluginId'],
+      ];
+    }
+    
+    return ['success' => false];
+  } catch (\Exception $e) {
+    return ['success' => false, 'error' => $e->getMessage()];
+  }
+}
+
+/**
+ * Active un client chez l'API distante.
+ */
+function _capston_activate_customer($pluginId) {
+  if (empty($pluginId)) {
+    return ['success' => false, 'error' => 'PluginId manquant'];
+  }
+  
+  $api_base_url = getenv('CAPSTON_API_URL') ?: 'https://plugins.capstn.dev';
+  $endpoint = $api_base_url . '/customer/active/' . $pluginId;
+  
+  $payload = ['pluginId' => $pluginId, 'status' => 'active'];
+  
+  try {
+    $client = \Drupal::httpClient();
+    $response = $client->put($endpoint, [
+      'json' => $payload,
+      'headers' => [
+        'Accept' => 'application/json',
+        'Content-Type' => 'application/json',
+      ],
+      'timeout' => 30,
+    ]);
+    
+    $status_code = $response->getStatusCode();
+    $response_data = json_decode($response->getBody()->getContents(), true);
+    
+    if ($status_code >= 200 && $status_code < 300) {
+      return [
+        'success' => true,
+        'pluginId' => $pluginId,
+        'message' => 'Customer activated successfully',
+        'apiResponse' => $response_data,
+      ];
+    } else {
+      return [
+        'success' => false,
+        'error' => 'HTTP error: ' . $status_code,
+      ];
+    }
+  } catch (\Exception $e) {
+    \Drupal::logger('capston')->error('Activate customer error: @error', ['@error' => $e->getMessage()]);
+    return [
+      'success' => false,
+      'error' => $e->getMessage(),
+    ];
+  }
+}
+
+/**
+ * Crée et active un client.
+ */
+function _capston_create_and_activate_customer($siteUrl) {
+  \Drupal::logger('capston')->notice('Creating customer for site: @site', ['@site' => $siteUrl]);
+  $create_result = _capston_create_customer($siteUrl, false);
+  
+  if (!$create_result['success']) {
+    return [
+      'success' => false,
+      'error' => 'Failed to create customer: ' . ($create_result['error'] ?? 'Unknown error'),
+    ];
+  }
+  
+  $plugin_id = $create_result['pluginId'];
+  \Drupal::logger('capston')->notice('Customer created with plugin ID: @plugin_id', ['@plugin_id' => $plugin_id]);
+  
+  \Drupal::logger('capston')->notice('Activating customer with plugin ID: @plugin_id', ['@plugin_id' => $plugin_id]);
+  $activate_result = _capston_activate_customer($plugin_id);
+  
+  if (!$activate_result['success']) {
+    return [
+      'success' => false,
+      'error' => 'Customer created but activation failed: ' . ($activate_result['error'] ?? 'Unknown error'),
+      'pluginId' => $plugin_id,
+    ];
+  }
+  
+  return [
+    'success' => true,
+    'pluginId' => $plugin_id,
+    'createResult' => $create_result,
+    'activateResult' => $activate_result,
+  ];
+}
+
+/**
+ * Post-update: create a node meta field (field_meta_tags) automatically.
+ *
+ * This creates a field storage (metatag if module present, fallback to text_long)
+ * and attaches a field instance to every node bundle. It also configures basic
+ * form/view display components.
+ */
+function capston_post_update_create_meta_fields(array &$sandbox) {
+  $entity_type = 'node';
+  $field_name = 'field_meta_tags';
+
+  $moduleHandler = \Drupal::service('module_handler');
+  $has_metatag = $moduleHandler->moduleExists('metatag');
+
+  // Create field storage if missing.
+  if (!\Drupal\field\Entity\FieldStorageConfig::loadByName($entity_type, $field_name)) {
+    $field_type = $has_metatag ? 'metatag' : 'text_long';
+    \Drupal\field\Entity\FieldStorageConfig::create([
+      'field_name' => $field_name,
+      'entity_type' => $entity_type,
+      'type' => $field_type,
+      'cardinality' => 1,
+      'translatable' => TRUE,
+      'settings' => [],
+    ])->save();
+  }
+
+  // Attach to all node bundles.
+  $bundle_info = \Drupal::service('entity_type.bundle.info')->getBundleInfo($entity_type);
+  $created = 0;
+  foreach (array_keys($bundle_info) as $bundle) {
+    if (!\Drupal\field\Entity\FieldConfig::loadByName($entity_type, $bundle, $field_name)) {
+      \Drupal\field\Entity\FieldConfig::create([
+        'field_name' => $field_name,
+        'entity_type' => $entity_type,
+        'bundle' => $bundle,
+        'label' => 'Meta tags',
+        'settings' => [],
+        'required' => FALSE,
+      ])->save();
+
+      $form_display = \Drupal::service('entity_display.repository')->getFormDisplay($entity_type, $bundle, 'default');
+      $view_display = \Drupal::service('entity_display.repository')->getViewDisplay($entity_type, $bundle, 'default');
+
+      // Choisir un widget existant (préférer metatag s'il est présent, sinon fallback).
+      $widget = 'text_textarea';
+      try {
+        $widget_manager = \Drupal::service('plugin.manager.field.widget');
+        if ($has_metatag) {
+          foreach (['metatag_default', 'metatag_firehose', 'metatag'] as $candidate) {
+            if ($widget_manager->hasDefinition($candidate)) {
+              $widget = $candidate;
+              break;
+            }
+          }
+        }
+      } catch (\Exception $e) {
+        // ignore and keep fallback
+      }
+      $form_display->setComponent($field_name, ['type' => $widget, 'weight' => 50])->save();
+
+      // Choisir un formatter existant pour l'affichage
+      $formatter = 'text_default';
+      try {
+        $formatter_manager = \Drupal::service('plugin.manager.field.formatter');
+        if ($has_metatag) {
+          foreach (['metatag_default', 'metatag_view', 'metatag', 'metatag_firehose'] as $candidate) {
+            if ($formatter_manager->hasDefinition($candidate)) {
+              $formatter = $candidate;
+              break;
+            }
+          }
+        }
+      } catch (\Exception $e) {
+        // ignore and keep fallback
+      }
+      $view_display->setComponent($field_name, ['type' => $formatter, 'weight' => 50])->save();
+
+      $created++;
+    }
+  }
+
+  if ($created) {
+    \Drupal::logger('capston')->notice('Created @n meta field instances: @field', ['@n' => $created, '@field' => $field_name]);
+    // Avoid messenger() in update batch to prevent malformed JSON responses.
+  }
+}

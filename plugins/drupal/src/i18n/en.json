@@ -1,0 +1,218 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "cockpit": "Cockpit",
+    "seoMetaBoost": "SEO Meta Boost",
+    "images": "Images",
+    "gscReporting": "GSC Reporting",
+    "settings": "Settings",
+    "gatekeeper": "Gatekeeper"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Overview of your SEO and image optimizations",
+    "boostScore": "Boost Score",
+    "siteAtGlance": "Your site at a glance",
+    "tokenUsage": "Token Usage",
+    "titlesBoosted": "Titles Boosted",
+    "descriptionsBoosted": "Descriptions Boosted",
+    "keywordsBoosted": "Keywords Boosted",
+    "altImagesBoosted": "Alt Images Boosted",
+    "imagesConverted": "Images Converted",
+    "tokensRemaining": "Tokens Remaining",
+    "totalContent": "Total Content",
+    "posts": "Posts",
+    "pages": "Pages",
+    "images": "Images ({{count}} JPG)",
+    "titleTokens": "Title tokens",
+    "descriptionTokens": "Description tokens",
+    "keywordTokens": "Keyword tokens"
+  },
+  "boost": {
+    "button": "Boost your site in 1 click",
+    "titles": "Boosting titles...",
+    "descriptions": "Boosting descriptions...",
+    "keywords": "Boosting keywords...",
+    "alt": "Boosting alt images...",
+    "webp": "Converting to WebP...",
+    "complete": "Boost complete!",
+    "completeDesc": "All content has been optimized successfully.",
+    "error": "An error occurred",
+    "errorDesc": "Something went wrong. Please try again.",
+    "close": "Close",
+    "retry": "Retry",
+    "doNotClose": "Please do not close this page.",
+    "msgLow": "Your site has a lot of optimization potential. Start boosting now!",
+    "msgMedLow": "Good start! Keep boosting to improve your SEO performance.",
+    "msgMedHigh": "Great progress! You're on your way to a fully optimized site.",
+    "msgHigh": "Excellent! Your site is well optimized. Keep it up!"
+  },
+  "cockpit": {
+    "title": "Cockpit",
+    "description": "Manage your SEO content and image optimizations",
+    "titles": "Meta Titles",
+    "descriptions": "Descriptions",
+    "keywords": "Keywords",
+    "altText": "Alt Text",
+    "webp": "WebP",
+    "tabs": {
+      "titles": "Meta Titles",
+      "descriptions": "Descriptions",
+      "keywords": "Keywords",
+      "alt": "ALT IMAGES",
+      "webp": "WebP Conversion"
+    },
+    "selectedItems": "items selected",
+    "batch": {
+      "generate": "Generate",
+      "convert": "Convert",
+      "apply": "Apply",
+      "unapply": "Unapply"
+    },
+    "filter": {
+      "label": "Filter",
+      "options": {
+        "all": "All",
+        "generated": "Generated",
+        "converted": "Converted",
+        "unprocessed": "Unprocessed",
+        "applied": "Applied",
+        "unapplied": "Not applied"
+      }
+    },
+    "table": {
+      "preview": "Preview",
+      "page": "Page",
+      "file": "File",
+      "date": "Date",
+      "analysisActions": "Analysis & Actions"
+    },
+    "actions": {
+      "generate": "Generate",
+      "regenerate": "Regenerate",
+      "convert": "Convert",
+      "apply": "Apply",
+      "unapply": "Unapply",
+      "generatePrompt": "Click Generate to get AI suggestion"
+    },
+    "status": {
+      "applied": "Applied",
+      "generated": "Generated",
+      "pending": "Pending",
+      "notBoosted": "Not boosted",
+      "converted": "Converted",
+      "unprocessed": "Unprocessed",
+      "waiting": "Waiting"
+    },
+    "none": "None",
+    "published": "Published",
+    "inventory": {
+      "itemsOutOf": "items out of",
+      "displayed": "displayed"
+    }
+  },
+  "reporting": {
+    "title": "GSC Reporting",
+    "description": "Analyze your organic performance with Google Search Console",
+    "connectTitle": "Google Search Console",
+    "connected": "Connected — receiving data",
+    "disconnected": "Connect to view your SEO metrics",
+    "connectBtn": "Connect to GSC",
+    "disconnectBtn": "Disconnect",
+    "connectPrompt": "Connect to Google Search Console to view your SEO analytics",
+    "connectPromptDesc": "Track clicks, impressions, CTR, and position over time",
+    "export": "Export"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your license, API configuration, and token usage",
+    "activation": "Activation",
+    "activated": "Plugin activated",
+    "notActivated": "Plugin not activated",
+    "activateBtn": "Activate",
+    "activateTitle": "Activate your plugin",
+    "activatePlaceholder": "Enter your license key",
+    "activating": "Activating...",
+    "cancel": "Cancel",
+    "boostFeatures": "Boost Features",
+    "autoApply": "Auto-Apply",
+    "all": "All",
+    "saveSettings": "Save settings",
+    "saving": "Saving...",
+    "tokenUsage": "Token Usage",
+    "titleTokens": "Title tokens",
+    "descriptionTokens": "Description tokens",
+    "keywordTokens": "Keyword tokens",
+    "notActivatedAlert": "Your plugin is not activated. Activate it to unlock all boost features."
+  },
+  "sync": {
+    "title": "Initialisation de Capston.ai",
+    "doNotClose": "Please do not close this page.",
+    "checking": "Calculating items to process...",
+    "syncingMeta": "Syncing meta data... {{processed}} / {{total}}",
+    "syncingImages": "Syncing images... {{processed}} / {{total}}",
+    "done": "Sync complete!",
+    "error": "An error occurred during sync.",
+    "goToDashboard": "Go to Dashboard",
+    "retry": "Retry"
+  },
+  "common": {
+    "loading": "Loading...",
+    "noData": "No data available",
+    "noItems": "No items found"
+  },
+  "overview.optimizeEverything": "Optimize everything in 1 click",
+  "overview.topPriorities": "Top Priorities to Fix",
+  "overview.table.optimize": "Optimize",
+  "overview.table.type": "Type",
+  "overview.table.count": "Count",
+  "overview.table.action": "Action",
+  "overview.kpi.titles": "Meta Titles",
+  "overview.kpi.keywords": "Key Keywords",
+  "overview.kpi.unoptimized": "Unoptimized",
+  "overview.kpi.unoptimizedKeywords": "Unoptimized Key Keywords",
+  "overview.kpi.unoptimizedAltImages": "Unoptimized ALT Images",
+  "overview.kpi.unoptimizedWebpImages": "Unoptimized WebP Images",
+  "overview.kpi.unoptimizedDescriptions": "Unoptimized Meta Descriptions",
+  "overview.kpi.unoptimizedTitles": "Unoptimized Meta Titles",
+  "overview.kpi.optimized": "Optimized",
+  "overview.kpi.loading": "Loading...",
+  "gatekeeper": {
+    "title": "Gatekeeper",
+    "description": "Global Site Guard — SEO & GEO",
+    "tabs": {
+      "robots": "robots.txt",
+      "llms": "llms.txt"
+    },
+    "robots": {
+      "currentLabel": "Current file",
+      "aiLabel": "Capston AI",
+      "currentDefault": "# Robots.txt not found",
+      "generatedHeader": "Generated"
+    },
+    "llms": {
+      "currentLabel": "Current file",
+      "aiLabel": "Capston AI — GEO",
+      "suggestedDefault": "# Project name\n\n## Description\nGenerated summary...",
+      "needProcessingTitle": "Additional processing required",
+      "needProcessingDesc": "Pages without metadata detected. Generate metadata first."
+    },
+    "actions": {
+      "generate": "Generate",
+      "apply": "Apply",
+      "confirm": "Confirm",
+      "processManually": "Process manually"
+    },
+    "status": {
+      "unprocessed": "Unprocessed",
+      "not applied": "Not Applied",
+      "applied": "Applied"
+    },
+    "confirmTitle": "Confirm action",
+    "confirmMessage": "Are you sure you want to proceed? This operation may be irreversible.",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "copy": "Copy to clipboard",
+    "none": "None"
+  }
+}
